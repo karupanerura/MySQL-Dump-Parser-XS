@@ -24,7 +24,7 @@ jobs:
           perl-version: ${{ matrix.perl }}
       - run: perl -V
       - run: |
-          cpanm --installdeps --with-develop --quiet --notest --skip-satisfied .
+          cpanm --installdeps --with-configure --with-develop --quiet --notest --skip-satisfied .
           perl Build.PL
           ./Build
           ./Build test
