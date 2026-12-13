@@ -2,6 +2,8 @@ Revision history for Perl extension MySQL-Dump-Parser-XS
 
 {{$NEXT}}
 
+    - Do not treat CONSTRAINT, FOREIGN KEY, CHECK, FULLTEXT KEY and SPATIAL KEY definitions as columns (#5)
+
 0.04 2019-11-19T02:06:35Z
 
     - Support '_binary' character set introducer for string literals (lemzwerg)
