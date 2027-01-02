@@ -92,7 +92,63 @@
   p[6] == 'y'           \
 )
 
-#define IS_MAYBE_KEY(p) (IS_KEY(p) || IS_INDEX(p) || IS_UNIQUE(p) || IS_PRIMARY(p))
+#define IS_CONSTRAINT(p) ( \
+  p[0] == 'C' &&       \
+  p[1] == 'O' &&       \
+  p[2] == 'N' &&       \
+  p[3] == 'S' &&       \
+  p[4] == 'T' &&       \
+  p[5] == 'R' &&       \
+  p[6] == 'A' &&       \
+  p[7] == 'I' &&       \
+  p[8] == 'N' &&       \
+  p[9] == 'T'          \
+)
+
+#define IS_FOREIGN(p) ( \
+  p[0] == 'F' &&       \
+  p[1] == 'O' &&       \
+  p[2] == 'R' &&       \
+  p[3] == 'E' &&       \
+  p[4] == 'I' &&       \
+  p[5] == 'G' &&       \
+  p[6] == 'N'          \
+)
+
+#define IS_CHECK(p) ( \
+  p[0] == 'C' &&       \
+  p[1] == 'H' &&       \
+  p[2] == 'E' &&       \
+  p[3] == 'C' &&       \
+  p[4] == 'K'          \
+)
+
+#define IS_FULLTEXT(p) ( \
+  p[0] == 'F' &&       \
+  p[1] == 'U' &&       \
+  p[2] == 'L' &&       \
+  p[3] == 'L' &&       \
+  p[4] == 'T' &&       \
+  p[5] == 'E' &&       \
+  p[6] == 'X' &&       \
+  p[7] == 'T'          \
+)
+
+#define IS_SPATIAL(p) ( \
+  p[0] == 'S' &&       \
+  p[1] == 'P' &&       \
+  p[2] == 'A' &&       \
+  p[3] == 'T' &&       \
+  p[4] == 'I' &&       \
+  p[5] == 'A' &&       \
+  p[6] == 'L'          \
+)
+
+#define IS_MAYBE_KEY(p) ( \
+  IS_KEY(p) || IS_INDEX(p) || IS_UNIQUE(p) || IS_PRIMARY(p) || \
+  IS_FULLTEXT(p) || IS_SPATIAL(p) || IS_FOREIGN(p) ||           \
+  IS_CONSTRAINT(p) || IS_CHECK(p)                               \
+)
 
 #define IS_WSPACE(p) (*p == ' ' || *p == '\t')
 #define SKIP_WSPACE(p) { \
